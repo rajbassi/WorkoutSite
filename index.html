@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PULSE — Workout Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Sora:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-atmosphere" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="brand-block">
+        <p class="brand">PULSE</p>
+        <p class="brand-tag">Track form. Log every rep.</p>
+      </div>
+      <button type="button" class="history-toggle" id="historyToggle" aria-expanded="false">
+        Session log
+      </button>
+    </header>
+
+    <main class="layout">
+      <nav class="body-tabs" id="bodyTabs" role="tablist" aria-label="Body parts"></nav>
+
+      <section class="panel" aria-labelledby="panelTitle">
+        <div class="panel-head">
+          <h1 id="panelTitle">Core</h1>
+          <p id="panelSubtitle">Build stability and control through focused midsection work.</p>
+        </div>
+
+        <div class="exercise-layout">
+          <aside class="exercise-list-wrap">
+            <h2 class="section-label">Exercises</h2>
+            <ul class="exercise-list" id="exerciseList" role="listbox" aria-label="Exercise list"></ul>
+          </aside>
+
+          <article class="exercise-detail" id="exerciseDetail">
+            <!-- Filled by JS -->
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <aside class="history-drawer" id="historyDrawer" aria-hidden="true" aria-label="Workout history">
+      <div class="history-drawer-inner">
+        <div class="history-head">
+          <h2>Logged sets</h2>
+          <button type="button" class="icon-btn" id="historyClose" aria-label="Close history">×</button>
+        </div>
+        <div class="history-filters">
+          <label>
+            Filter
+            <select id="historyFilter">
+              <option value="all">All body parts</option>
+            </select>
+          </label>
+          <button type="button" class="text-btn" id="clearHistory">Clear all</button>
+        </div>
+        <ul class="history-list" id="historyList"></ul>
+      </div>
+    </aside>
+    <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
